@@ -16,7 +16,7 @@ const copy = {
     intro:'Sign in and pick up where you left off.', email:'Email address', password:'Password',
     passwordPlaceholder:'Enter your password', show:'Show password', hide:'Hide password',
     submit:'Sign in to Orbit', submitting:'Signing in…', admin:'Admin access',
-    adminHelp:'Sign in with your dedicated Orbit admin email and password.', footer:'One workspace. Every relationship.',
+    adminHelp:'Sign in with your dedicated Orbit admin email and password.', customerNotifications:'Customer notifications', footer:'One workspace. Every relationship.',
     emailError:'Please enter a valid email address.', passwordError:'Your password must contain at least 8 characters.',
     unavailable:'Admin sign-in is being configured. Please try again later.', invalid:'Email or password is incorrect.',
     connection:'Could not sign in. Check your connection and try again.'
@@ -29,7 +29,7 @@ const copy = {
     intro:'سجّل دخولك وأكمل عملك من حيث توقفت.', email:'البريد الإلكتروني', password:'كلمة المرور',
     passwordPlaceholder:'أدخل كلمة المرور', show:'إظهار كلمة المرور', hide:'إخفاء كلمة المرور',
     submit:'تسجيل الدخول إلى Orbit', submitting:'جارٍ تسجيل الدخول…', admin:'دخول المسؤول',
-    adminHelp:'سجّل الدخول باستخدام بريد المسؤول وكلمة المرور المخصصين لـ Orbit.', footer:'مساحة واحدة لكل علاقاتك.',
+    adminHelp:'سجّل الدخول باستخدام بريد المسؤول وكلمة المرور المخصصين لـ Orbit.', customerNotifications:'إشعارات العميل', footer:'مساحة واحدة لكل علاقاتك.',
     emailError:'أدخل بريدًا إلكترونيًا صحيحًا.', passwordError:'يجب أن تحتوي كلمة المرور على ٨ أحرف على الأقل.',
     unavailable:'يجري إعداد دخول المسؤول. حاول مرة أخرى لاحقًا.', invalid:'البريد الإلكتروني أو كلمة المرور غير صحيحة.',
     connection:'تعذّر تسجيل الدخول. تحقق من اتصالك وحاول مرة أخرى.'
@@ -135,6 +135,7 @@ export default function Login() {
         {errors.form&&<p className="form-error" role="alert">{errors.form}</p>}
         <Button type="submit" variant="primary" className="login-submit" disabled={submitting}>{submitting?t.submitting:t.submit} <ArrowRight size={17}/></Button>
         <div className="demo-note"><strong>{t.admin}</strong><br/>{t.adminHelp}</div>
+        <a className="customer-notification-link" href="/account/changes/">{t.customerNotifications}</a>
       </form>
       <small className="login-footer">{t.footer}</small>
     </section>

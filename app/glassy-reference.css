@@ -106,6 +106,23 @@ html[data-palette='ocean'] .notification-panel{background:#183246}
 .subscription-public-page{background:transparent}
 .subscription-public-shell{background:rgb(var(--glass-stage) / var(--glass-stage-opacity));border:1.5px solid var(--glass-rim);border-radius:30px;margin:24px auto;box-shadow:0 28px 70px var(--glass-depth);-webkit-backdrop-filter:blur(var(--glass-blur));backdrop-filter:blur(var(--glass-blur))}
 .login-page{padding:24px;gap:20px;background:transparent}
+.contact-detail-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.contact-edit-form{display:grid;gap:14px;margin-top:20px;border-top:1px solid var(--glass-rim);padding-top:18px}
+.contact-edit-form label{display:grid;gap:7px;font-size:12px;color:var(--muted)}
+.contact-edit-form input{width:100%;border:1px solid var(--glass-rim);border-radius:10px;background:rgb(var(--glass-card) / 75%);color:var(--ink);padding:11px 12px;direction:ltr}
+.contact-edit-form>div{display:flex;gap:9px;flex-wrap:wrap}
+.contact-edit-message{font-size:12px;line-height:1.5;color:var(--accent);margin:14px 0 0}
+.contact-change-list{display:grid;gap:12px;margin-top:18px}
+.contact-change-list article,.account-change-list li{border:1px solid var(--glass-rim);border-radius:14px;padding:15px;background:rgb(var(--glass-card) / 55%);overflow-wrap:anywhere}
+.contact-change-list strong{display:block;margin-bottom:9px}.contact-change-list p{margin:5px 0;font-size:12px}.contact-change-list small{display:block;margin-top:12px;color:var(--muted)}
+.account-changes-page{min-height:calc(100vh - 48px);max-width:1100px;padding:30px}.account-changes-card{max-width:790px;margin:45px auto;padding:28px}
+.account-changes-page .subscription-public-header{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.account-changes-page .subscription-public-header>a:last-child{display:inline-flex;align-items:center;gap:7px;color:var(--accent)}
+.account-changes-card h1{display:flex;align-items:center;gap:10px;font-size:25px}.account-changes-card>p{color:var(--muted);line-height:1.6}
+.account-changes-auth{display:grid;gap:14px;max-width:390px;margin-top:24px}.account-changes-auth label{display:grid;gap:7px}.account-changes-auth input{padding:12px;border:1px solid var(--glass-rim);border-radius:10px;background:rgb(var(--glass-card) / 80%);color:var(--ink)}
+.account-changes-auth .auth-switch{display:flex;gap:7px;padding:5px;border:1px solid var(--glass-rim);border-radius:10px}.account-changes-auth .auth-switch button{flex:1;padding:9px;border-radius:7px}.account-changes-auth .auth-switch button[aria-pressed='true']{background:var(--accent);color:white}
+.customer-notification-link{display:inline-block;margin-top:15px;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.account-change-list{list-style:none;display:grid;gap:14px;padding:0;margin:24px 0}.account-change-list dl{display:grid;grid-template-columns:120px 1fr;gap:8px;margin-bottom:0;overflow-wrap:anywhere}.account-change-list dt{color:var(--muted)}.account-change-list dd{margin:0}
 .login-page{direction:ltr}
 .login-page[dir='rtl'] :is(.login-story,.login-form-area){direction:rtl;text-align:right}
 .login-page[dir='rtl'] .brand{direction:ltr}
