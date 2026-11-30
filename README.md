@@ -69,3 +69,22 @@ Run `npm run typecheck` and `npm run build`. The build generates all core routes
 Customer names, IDs, company details and notes are read-only. The admin detail view offers edits for email and phone only, backed by a server route that checks the signed admin session, validates the two allowed fields and calls an atomic database function. Every changed field records its previous and new value, the administrator email and a server timestamp. The detail page displays the audit trail. A signed-in customer with a confirmed email linked to the record can view the same history at `/account/changes/`; the link appears on the admin login page. Email notifications go to the previous email address when the address changes, or the current address for a phone edit. This prevents a mistyped new email from receiving the old account's history. The server records whether the email provider accepted the notification.
 
 To activate shared edits and notifications: run [`docs/customer-contact-audit.sql`](docs/customer-contact-audit.sql) in a Supabase project. Set `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, and `ORBIT_NOTIFICATION_FROM` in the Vercel project and redeploy. Verify the sender domain in Resend first. The service role key and email API key belong in server-only environment variables; never prefix them with `NEXT_PUBLIC_`. Existing sample contacts use `.example` addresses and cannot receive real email. A real customer must confirm an account with the email currently on their contact record; the app then links that immutable account identity for future changes. Until the database is configured, the detail view stays read-only and explains why; it does not pretend to send customer notifications.
+
+## Temporary demo customer accounts
+
+Open `/demo/login/`, select an email and enter its matching temporary password. The customer view at `/demo/customer/` shows only that customer's mock profile, deals, activities and a clearly labelled example notification. These accounts are public demonstration fixtures with `.example` email addresses. They are separate from real customer accounts, Supabase data and actual email delivery. Remove this demo flow before using real customer data.
+
+| Customer | Email | Temporary password |
+| --- | --- | --- |
+| Olivia Rhye | olivia@acme.example | OrbitDemo!0001 |
+| Phoenix Baker | phoenix@layers.example | OrbitDemo!0002 |
+| Lana Steiner | lana@sisyphus.example | OrbitDemo!0003 |
+| Demi Wilkinson | demi@catalog.example | OrbitDemo!0004 |
+| Drew Cano | drew@circooles.example | OrbitDemo!0005 |
+| Natali Craig | natali@hourglass.example | OrbitDemo!0006 |
+| Orlando Diggs | orlando@commandr.example | OrbitDemo!0007 |
+| Andi Lane | andi@quotient.example | OrbitDemo!0008 |
+| Kate Morrison | kate@capsule.example | OrbitDemo!0009 |
+| Koray Okumus | koray@spherule.example | OrbitDemo!0010 |
+| Eva Bond | eva@cloudwatch.example | OrbitDemo!0011 |
+| Alec Whitten | alec@northstar.example | OrbitDemo!0012 |
