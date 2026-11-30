@@ -15,7 +15,7 @@ export async function supabaseRequest(path:string,options:RequestInit={},token?:
   if(!config)throw new Error('SaaS database is not configured');
   return fetch(config.base+path,{
     ...options,cache:'no-store',
-    headers:{apikey:config.key,Authorization:`Bearer ${token||config.key}`,...options.headers},
+    headers:{apikey:config.key,...(token?{Authorization:`Bearer ${token}`}:{}),...options.headers},
   });
 }
 

@@ -14,7 +14,7 @@ export async function contactRequest(path:string,options:RequestInit={}){
   const config=contactConfig();
   if(!config)throw new Error('Customer contact storage is not configured.');
   return fetch(config.base+'/rest/v1/'+path,{
-    ...options,cache:'no-store',headers:{apikey:config.key,Authorization:`Bearer ${config.key}`,...options.headers},
+    ...options,cache:'no-store',headers:{apikey:config.key,...(config.key.startsWith('eyJ')?{Authorization:`Bearer ${config.key}`}:{}),...options.headers},
   });
 }
 
