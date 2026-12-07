@@ -20,7 +20,7 @@ export async function POST(request:NextRequest){
     getAll:()=>request.cookies.getAll(),setAll(items){outputCookies.push(...items)},
   }});
   const result=action==='signup'
-    ?await client.auth.signUp({email:email.trim().toLowerCase(),password,options:{emailRedirectTo:new URL('/auth/callback/?next=workspace',request.nextUrl.origin).href}})
+    ?await client.auth.signUp({email:email.trim().toLowerCase(),password,options:{emailRedirectTo:new URL('/auth/finish/?next=workspace',request.nextUrl.origin).href}})
     :await client.auth.signInWithPassword({email:email.trim().toLowerCase(),password});
   if(result.error)return fail(result.error.message,result.error.status===429?429:400);
   let destination='/workspace/';

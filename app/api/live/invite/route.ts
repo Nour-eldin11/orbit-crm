@@ -24,7 +24,7 @@ export async function POST(request:NextRequest){
       if(!body.email||!/^\S+@\S+\.\S+$/.test(body.email)||!['admin','member'].includes(String(body.role)))return reply({error:'Enter a valid member email and role.'},400);
       email=body.email.trim().toLowerCase();
     }else return reply({error:'Invalid invitation.'},400);
-    const redirectTo=new URL(body.kind==='customer'?'/auth/callback/?next=portal':'/auth/callback/?next=workspace',request.nextUrl.origin).href;
+    const redirectTo=new URL(body.kind==='customer'?'/auth/finish/?next=portal':'/auth/finish/?next=workspace',request.nextUrl.origin).href;
     let {data:invitation,error}=await admin.auth.admin.inviteUserByEmail(email,{redirectTo});
     let user=invitation.user;
     if(error){

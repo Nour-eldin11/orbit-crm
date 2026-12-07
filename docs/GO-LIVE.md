@@ -9,13 +9,11 @@ Create a Supabase project. In SQL Editor run [`live-database.sql`](./live-databa
 In Supabase Auth, enable email confirmation and configure Site URL and redirect allow list for:
 
 - `https://YOUR-VERCEL-DOMAIN/auth/callback/`
+- `https://YOUR-VERCEL-DOMAIN/auth/finish/`
 - `http://localhost:3000/auth/callback/` (local development)
+- `http://localhost:3000/auth/finish/` (local development)
 
-In **Authentication → Email Templates**, set the confirmation button URL in **Confirm signup** to
-`{{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=email`.
-Set the button URL in **Invite user** to
-`{{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=invite`.
-The application supplies the `next=workspace` or `next=portal` redirect, and the callback verifies the token on the server. Use your production domain as the Site URL; add localhost to the redirect allow list for development.
+The default email templates work with `/auth/finish/`, which accepts the URL fragment from Supabase email verification and stores the session in cookies. The server callback also supports token hashes for a future customized email template. The application supplies the `next=workspace` or `next=portal` redirect. Use your production domain as the Site URL; add localhost to the redirect allow list for development.
 
 Enable an SMTP sender for invitations and confirmations. Supabase's test mail service is not a production mail service.
 
