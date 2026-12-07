@@ -45,8 +45,12 @@ export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState<{email?: string; password?: string; form?: string}>({});
   const [submitting, setSubmitting] = useState(false);
+  const [live,setLive]=useState(false);
+  const [creating,setCreating]=useState(false);
+  const [notice,setNotice]=useState('');
 
   useEffect(() => {
+    fetch('/api/live/config/',{cache:'no-store'}).then(response=>response.json()).then(data=>setLive(data.live===true)).catch(()=>{});
     try {
       const saved = JSON.parse(localStorage.getItem('orbit-preferences') || '{}');
       if (saved.language === 'ar') setLanguage('ar');
@@ -73,16 +77,18 @@ export default function Login() {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       nextErrors.email = t.emailError;
     }
-    if (password.length < 8) {
-      nextErrors.password = t.passwordError;
+    if (password.length < (live?12:8)) {
+      nextErrors.password = live?(language==='ar'?'كلمة المرور لا تقل عن ١٢ حرفًا.':'Use at least 12 characters.'):t.passwordError;
     }
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length) return;
     setSubmitting(true);
     try {
-      const response=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email.trim(),password})});
-      if(!response.ok){setErrors({form:response.status===503?t.unavailable:t.invalid});return}
-      router.replace('/dashboard/');router.refresh();
+      const response=await fetch(live?'/api/live/auth/':'/api/login/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(live?{email:email.trim(),password,action:creating?'signup':'login'}:{email:email.trim(),password})});
+      const result=await response.json();
+      if(!response.ok){setErrors({form:result.error||t.invalid});return}
+      if(result.confirmationRequired){setNotice(language==='ar'?'افتح بريدك وأكّد الحساب، ثم سجّل الدخول.':'Check your inbox to confirm the account, then sign in.');setCreating(false);return}
+      window.location.assign(live?result.destination||'/workspace/':'/dashboard/');
     } catch {setErrors({form:t.connection})}
     finally{setSubmitting(false)}
   }
@@ -133,8 +139,10 @@ export default function Login() {
         </div>
         {errors.password && <p id="password-error" className="form-error" role="alert">{errors.password}</p>}
         {errors.form&&<p className="form-error" role="alert">{errors.form}</p>}
-        <Button type="submit" variant="primary" className="login-submit" disabled={submitting}>{submitting?t.submitting:t.submit} <ArrowRight size={17}/></Button>
-        <div className="demo-note"><strong>{t.admin}</strong><br/>{t.adminHelp}</div>
+        <Button type="submit" variant="primary" className="login-submit" disabled={submitting}>{submitting?t.submitting:live&&creating?(language==='ar'?'إنشاء حساب':'Create account'):t.submit} <ArrowRight size={17}/></Button>
+        {notice&&<p role="status">{notice}</p>}
+        {live&&<button type="button" className="customer-notification-link" onClick={()=>{setCreating(!creating);setErrors({});setNotice('')}}>{creating?(language==='ar'?'عندي حساب بالفعل':'Already have an account? Sign in'):(language==='ar'?'أنشئ حسابًا جديدًا':'Create a new account')}</button>}
+        {!live&&<div className="demo-note"><strong>{t.admin}</strong><br/>{t.adminHelp}</div>}
         <a className="customer-notification-link" href="/demo/login/">{t.demoCustomer}</a><br/>
         <a className="customer-notification-link" href="/account/changes/">{t.customerNotifications}</a>
       </form>

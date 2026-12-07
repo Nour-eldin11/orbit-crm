@@ -24,7 +24,7 @@ Create `.env.local` from `.env.example` and choose a unique admin email, a long 
 - `/reports/`: additional charts
 - `/calendar/`: task and deal calendar
 
-The dedicated admin credentials are checked by a server route. Protected pages require a signed HttpOnly cookie. Passwords and the signing secret are stored only in server environment variables. Without all three variables, login fails closed.
+The dedicated admin credentials are checked by a server route in preview mode. To enable the database-backed SaaS, follow the [live backend rollout](docs/GO-LIVE.md). Live mode uses Supabase Auth and tenant-scoped policies; mock records stay separate.
 
 ## Features
 
@@ -88,3 +88,7 @@ Open `/demo/login/`, select an email and enter its matching temporary password. 
 | Koray Okumus | koray@spherule.example | OrbitDemo!0010 |
 | Eva Bond | eva@cloudwatch.example | OrbitDemo!0011 |
 | Alec Whitten | alec@northstar.example | OrbitDemo!0012 |
+
+## Database-backed SaaS
+
+The original pages above document preview mode (`ORBIT_LIVE_MODE=false`). The new live mode is a separate, empty workspace with persistent customers, deals, tasks, activities, notes, customer invitations, contact audit, in-app notifications and plan selection. Customer IDs are generated and protected by the database. For setup, required environment variables and acceptance checks, see [docs/GO-LIVE.md](docs/GO-LIVE.md). Do not enable live mode until the migration and email confirmation settings have been configured.
