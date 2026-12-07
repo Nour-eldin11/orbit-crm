@@ -249,16 +249,16 @@ create policy "workspace member read" on public.workspaces for select to authent
 create policy "customer member read" on public.crm_customers for select to authenticated using (public.can_manage_workspace(workspace_id) or account_user_id=(select auth.uid()));
 create policy "customer member insert" on public.crm_customers for insert to authenticated with check (public.can_manage_workspace(workspace_id) and account_user_id is null);
 create policy "customer admin update" on public.crm_customers for update to authenticated using (public.can_admin_workspace(workspace_id)) with check (public.can_admin_workspace(workspace_id));
-create policy "deal scope read" on public.crm_deals for select to authenticated using (public.can_manage_workspace(workspace_id) or exists(select 1 from public.crm_customers c where c.id=customer_id and c.account_user_id=(select auth.uid())));
+create policy "deal scope read" on public.crm_deals for select to authenticated using (public.can_manage_workspace(workspace_id) or exists(select 1 from public.crm_customers c where c.id=crm_deals.customer_id and c.account_user_id=(select auth.uid())));
 create policy "deal member insert" on public.crm_deals for insert to authenticated with check (public.can_manage_workspace(workspace_id));
 create policy "deal member update" on public.crm_deals for update to authenticated using (public.can_manage_workspace(workspace_id)) with check (public.can_manage_workspace(workspace_id));
 create policy "deal member delete" on public.crm_deals for delete to authenticated using (public.can_manage_workspace(workspace_id));
 create policy "task member all" on public.crm_tasks for all to authenticated using (public.can_manage_workspace(workspace_id)) with check (public.can_manage_workspace(workspace_id));
-create policy "activity scope read" on public.crm_activities for select to authenticated using (public.can_manage_workspace(workspace_id) or exists(select 1 from public.crm_customers c where c.id=customer_id and c.account_user_id=(select auth.uid())));
+create policy "activity scope read" on public.crm_activities for select to authenticated using (public.can_manage_workspace(workspace_id) or exists(select 1 from public.crm_customers c where c.id=crm_activities.customer_id and c.account_user_id=(select auth.uid())));
 create policy "activity member insert" on public.crm_activities for insert to authenticated with check (public.can_manage_workspace(workspace_id));
 create policy "note member all" on public.crm_notes for all to authenticated using (public.can_manage_workspace(workspace_id)) with check (public.can_manage_workspace(workspace_id));
-create policy "change scope read" on public.crm_contact_changes for select to authenticated using (public.can_manage_workspace(workspace_id) or exists(select 1 from public.crm_customers c where c.id=customer_id and c.account_user_id=(select auth.uid())));
-create policy "notification scope read" on public.crm_notifications for select to authenticated using (public.can_manage_workspace(workspace_id) or exists(select 1 from public.crm_customers c where c.id=customer_id and c.account_user_id=(select auth.uid())));
+create policy "change scope read" on public.crm_contact_changes for select to authenticated using (public.can_manage_workspace(workspace_id) or exists(select 1 from public.crm_customers c where c.id=crm_contact_changes.customer_id and c.account_user_id=(select auth.uid())));
+create policy "notification scope read" on public.crm_notifications for select to authenticated using (public.can_manage_workspace(workspace_id) or exists(select 1 from public.crm_customers c where c.id=crm_notifications.customer_id and c.account_user_id=(select auth.uid())));
 create policy "subscription member read" on public.crm_subscriptions for select to authenticated using (public.can_manage_workspace(workspace_id));
 create policy "subscription owner update" on public.crm_subscriptions for update to authenticated
   using (exists(select 1 from public.workspace_memberships m where m.workspace_id=crm_subscriptions.workspace_id and m.user_id=(select auth.uid()) and m.role='owner'))
