@@ -16,6 +16,7 @@ In Supabase Auth, enable email confirmation and configure Site URL and redirect 
 The default email templates work with `/auth/finish/`, which accepts the URL fragment from Supabase email verification and stores the session in cookies. The server callback also supports token hashes for a future customized email template. The application supplies the `next=workspace` or `next=portal` redirect. Use your production domain as the Site URL; add localhost to the redirect allow list for development.
 
 Enable an SMTP sender for invitations and confirmations. Supabase's test mail service is not a production mail service.
+Until custom SMTP is configured, Supabase can send mail only to addresses authorized for the project's organization; test the owner account with its accessible project email first. Do not invite outside customers or promise email alerts before SMTP and the separate notification sender are working.
 
 ## 2. Configure Vercel
 

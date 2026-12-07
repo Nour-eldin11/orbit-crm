@@ -46,11 +46,12 @@ export default function Login() {
   const [errors, setErrors] = useState<{email?: string; password?: string; form?: string}>({});
   const [submitting, setSubmitting] = useState(false);
   const [live,setLive]=useState(false);
+  const [configReady,setConfigReady]=useState(false);
   const [creating,setCreating]=useState(false);
   const [notice,setNotice]=useState('');
 
   useEffect(() => {
-    fetch('/api/live/config/',{cache:'no-store'}).then(response=>response.json()).then(data=>setLive(data.live===true)).catch(()=>{});
+    fetch('/api/live/config/',{cache:'no-store'}).then(response=>{if(!response.ok)throw new Error('Configuration unavailable');return response.json()}).then(data=>{setLive(data.live===true);setConfigReady(true)}).catch(()=>setErrors({form:copy.en.connection}));
     try {
       const saved = JSON.parse(localStorage.getItem('orbit-preferences') || '{}');
       if (saved.language === 'ar') setLanguage('ar');
@@ -73,6 +74,7 @@ export default function Login() {
 
   async function signIn(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if(!configReady)return;
     const nextErrors: typeof errors = {};
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       nextErrors.email = t.emailError;
@@ -139,7 +141,7 @@ export default function Login() {
         </div>
         {errors.password && <p id="password-error" className="form-error" role="alert">{errors.password}</p>}
         {errors.form&&<p className="form-error" role="alert">{errors.form}</p>}
-        <Button type="submit" variant="primary" className="login-submit" disabled={submitting}>{submitting?t.submitting:live&&creating?(language==='ar'?'إنشاء حساب':'Create account'):t.submit} <ArrowRight size={17}/></Button>
+        <Button type="submit" variant="primary" className="login-submit" disabled={submitting||!configReady}>{!configReady?(language==='ar'?'جارٍ التحميل…':'Loading…'):submitting?t.submitting:live&&creating?(language==='ar'?'إنشاء حساب':'Create account'):t.submit} <ArrowRight size={17}/></Button>
         {notice&&<p role="status">{notice}</p>}
         {live&&<button type="button" className="customer-notification-link" onClick={()=>{setCreating(!creating);setErrors({});setNotice('')}}>{creating?(language==='ar'?'عندي حساب بالفعل':'Already have an account? Sign in'):(language==='ar'?'أنشئ حسابًا جديدًا':'Create a new account')}</button>}
         {!live&&<div className="demo-note"><strong>{t.admin}</strong><br/>{t.adminHelp}</div>}
