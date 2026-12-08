@@ -10,6 +10,11 @@ export async function POST(request:NextRequest){
   try{
     const session=await liveWorkspace();if(!session)return reply({error:'Sign in required.'},401);
     if(!session.membership||!['owner','admin'].includes(session.membership.role))return reply({error:'Administrator access required.'},403);
+    if(process.env.ORBIT_BILLING_ENABLED==='true'){
+      const {data:subscription}=await serviceClient().from('crm_subscriptions').select('status,paid_until').eq('workspace_id',session.membership.workspace_id).single();
+      if(!subscription||subscription.status!=='active'||(subscription.paid_until&&new Date(subscription.paid_until).getTime()<=Date.now()))
+        return reply({error:'Renew the workspace subscription before sending invitations.'},402);
+    }
     const body=await request.json() as {kind?:string;customerId?:string;email?:string;role?:string};
     const admin=serviceClient();
     let email:string;

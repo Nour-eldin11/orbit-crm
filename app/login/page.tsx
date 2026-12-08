@@ -46,12 +46,13 @@ export default function Login() {
   const [errors, setErrors] = useState<{email?: string; password?: string; form?: string}>({});
   const [submitting, setSubmitting] = useState(false);
   const [live,setLive]=useState(false);
+  const [billingEnabled,setBillingEnabled]=useState(false);
   const [configReady,setConfigReady]=useState(false);
   const [creating,setCreating]=useState(false);
   const [notice,setNotice]=useState('');
 
   useEffect(() => {
-    fetch('/api/live/config/',{cache:'no-store'}).then(response=>{if(!response.ok)throw new Error('Configuration unavailable');return response.json()}).then(data=>{setLive(data.live===true);setConfigReady(true)}).catch(()=>setErrors({form:copy.en.connection}));
+    fetch('/api/live/config/',{cache:'no-store'}).then(response=>{if(!response.ok)throw new Error('Configuration unavailable');return response.json()}).then(data=>{setLive(data.live===true);setBillingEnabled(data.billingEnabled===true);setConfigReady(true)}).catch(()=>setErrors({form:copy.en.connection}));
     try {
       const saved = JSON.parse(localStorage.getItem('orbit-preferences') || '{}');
       if (saved.language === 'ar') setLanguage('ar');
@@ -143,7 +144,8 @@ export default function Login() {
         {errors.form&&<p className="form-error" role="alert">{errors.form}</p>}
         <Button type="submit" variant="primary" className="login-submit" disabled={submitting||!configReady}>{!configReady?(language==='ar'?'جارٍ التحميل…':'Loading…'):submitting?t.submitting:live&&creating?(language==='ar'?'إنشاء حساب':'Create account'):t.submit} <ArrowRight size={17}/></Button>
         {notice&&<p role="status">{notice}</p>}
-        {live&&<button type="button" className="customer-notification-link" onClick={()=>{setCreating(!creating);setErrors({});setNotice('')}}>{creating?(language==='ar'?'عندي حساب بالفعل':'Already have an account? Sign in'):(language==='ar'?'أنشئ حسابًا جديدًا':'Create a new account')}</button>}
+        {live&&!billingEnabled&&<button type="button" className="customer-notification-link" onClick={()=>{setCreating(!creating);setErrors({});setNotice('')}}>{creating?(language==='ar'?'عندي حساب بالفعل':'Already have an account? Sign in'):(language==='ar'?'أنشئ حسابًا جديدًا':'Create a new account')}</button>}
+        {live&&<a className="customer-notification-link" href="/subscriptions/">{language==='ar'?'اطّلع على خطط الاشتراك':'Explore subscription plans'}</a>}
         {!live&&<div className="demo-note"><strong>{t.admin}</strong><br/>{t.adminHelp}</div>}
       </form>
       <small className="login-footer">{t.footer}</small>

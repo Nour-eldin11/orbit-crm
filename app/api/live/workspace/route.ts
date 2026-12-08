@@ -1,5 +1,5 @@
 import {NextRequest,NextResponse} from 'next/server';
-import {liveConfigured,liveWorkspace} from '@/lib/live';
+import {liveConfigured,liveWorkspace,serviceClient} from '@/lib/live';
 import type {LiveSnapshot} from '@/lib/live-types';
 
 export const runtime='nodejs';
@@ -14,6 +14,13 @@ export async function GET(){
     if(!identity)return reply({error:'Sign in required.'},401);
     if(!identity.membership)return reply({needsWorkspace:true},409);
     const id=identity.membership.workspace_id;
+    if(process.env.ORBIT_BILLING_ENABLED==='true'){
+      const {data:entitlement,error:billingError}=await serviceClient().from('crm_subscriptions')
+        .select('status,paid_until').eq('workspace_id',id).single();
+      if(billingError)throw billingError;
+      if(entitlement.status!=='active'||(entitlement.paid_until&&new Date(entitlement.paid_until).getTime()<=Date.now()))
+        return reply({error:'Your subscription has expired. Renew from the plans page.',renewalRequired:true},402);
+    }
     const client=identity.client;
     const [workspace,customers,deals,tasks,activities,notes,changes,subscription]=await Promise.all([
       client.from('workspaces').select('id,name').eq('id',id).single(),
@@ -35,6 +42,7 @@ export async function GET(){
 export async function POST(request:NextRequest){
   if(!originOK(request))return reply({error:'Invalid request origin.'},403);
   if(!liveConfigured())return reply({error:'Live workspace is not configured.'},503);
+  if(process.env.ORBIT_BILLING_ENABLED==='true')return reply({error:'A confirmed subscription is required to create a workspace.'},403);
   try{
     const identity=await liveWorkspace();
     if(!identity)return reply({error:'Sign in required.'},401);
@@ -49,6 +57,7 @@ export async function POST(request:NextRequest){
 
 export async function PATCH(request:NextRequest){
   if(!originOK(request))return reply({error:'Invalid request origin.'},403);
+  if(process.env.ORBIT_BILLING_ENABLED==='true')return reply({error:'Plan changes require a new confirmed payment.'},403);
   try{
     const identity=await liveWorkspace();
     if(!identity)return reply({error:'Sign in required.'},401);

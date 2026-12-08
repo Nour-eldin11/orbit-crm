@@ -34,4 +34,6 @@ npm run build
 
 ## Operational notes
 
-Plan selection records a choice; billing and payments are not implemented. Email delivery to external customers requires production SMTP for Supabase Auth and a configured notification sender. See the rollout guide before inviting customers.
+The [subscription page](https://orbit-crm-two-omega.vercel.app/subscriptions/) lists Starter (5,000 EGP), Pro (8,000 EGP) and Business (10,000 EGP) for 30 days. Payment is disabled until Paymob credentials, the billing migration and a verified end-to-end test are in place. See [`docs/PAYMOB.md`](docs/PAYMOB.md). A verified payment will create the workspace and send an email invitation to set a password; no password is emailed.
+
+Email delivery to external customers requires production SMTP for Supabase Auth and a configured notification sender. See the rollout guide before inviting customers.
