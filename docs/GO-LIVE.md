@@ -1,6 +1,6 @@
 # Orbit CRM backend rollout
 
-The existing dashboard and 12 fictional customer accounts remain a **preview** while `ORBIT_LIVE_MODE` is `false`. Live mode starts with an empty workspace and saves data in Supabase Postgres. Do not import the fictional `.example` customers as real accounts.
+Production uses an empty workspace backed by Supabase Postgres. Historical local fixtures are not imported into customer accounts.
 
 ## 1. Create Supabase project
 
@@ -20,7 +20,7 @@ Until custom SMTP is configured, Supabase can send mail only to addresses author
 
 ## 2. Configure Vercel
 
-Under Project Settings → Environment Variables, add the values listed in [`.env.example`](../.env.example) to Production (and separate Development values locally). The service role/secret key and Resend API key must **never** have a `NEXT_PUBLIC_` prefix or be exposed to browser code. Keep `ORBIT_LIVE_MODE=false` at first. Redeploy after adding or changing variables.
+Under Project Settings → Environment Variables, add the values listed in [`.env.example`](../.env.example) to Production (and separate Development values locally). The service role/secret key and Resend API key must **never** have a `NEXT_PUBLIC_` prefix or be exposed to browser code. Redeploy after adding or changing variables.
 
 `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` are required for authentication. `SUPABASE_SERVICE_ROLE_KEY` is required for invitations and email delivery status. For email change alerts, add `RESEND_API_KEY` and a verified `ORBIT_NOTIFICATION_FROM` sender.
 
@@ -40,4 +40,4 @@ Invite a customer from their detail page. The invitation is addressed to the ema
 
 ## Scope
 
-Live mode covers sign up/sign in, workspaces, admin/member invitations, customers, deals, tasks, activities, notes, customer portal, change audit, notifications and plan selection. The original mock pages and demo login remain isolated and can still be used when live mode is off. Billing and payments are intentionally not connected.
+Live mode covers sign up/sign in, workspaces, admin/member invitations, customers, deals, tasks, activities, notes, customer portal, change audit, notifications and plan selection. The temporary customer sign-in route and its credentials have been removed. Billing and payments are not connected.
