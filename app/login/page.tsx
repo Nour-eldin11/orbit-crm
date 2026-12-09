@@ -144,7 +144,7 @@ export default function Login() {
         {errors.form&&<p className="form-error" role="alert">{errors.form}</p>}
         <Button type="submit" variant="primary" className="login-submit" disabled={submitting||!configReady}>{!configReady?(language==='ar'?'جارٍ التحميل…':'Loading…'):submitting?t.submitting:live&&creating?(language==='ar'?'إنشاء حساب':'Create account'):t.submit} <ArrowRight size={17}/></Button>
         {notice&&<p role="status">{notice}</p>}
-        {live&&!billingEnabled&&<button type="button" className="customer-notification-link" onClick={()=>{setCreating(!creating);setErrors({});setNotice('')}}>{creating?(language==='ar'?'عندي حساب بالفعل':'Already have an account? Sign in'):(language==='ar'?'أنشئ حسابًا جديدًا':'Create a new account')}</button>}
+        {live&&!billingEnabled&&<p role="status" className="customer-notification-link">{language==='ar'?'إنشاء الحسابات الجديدة هيتاح بعد تفعيل الدفع.':'New accounts will open when checkout is available.'}</p>}
         {live&&<a className="customer-notification-link" href="/subscriptions/">{language==='ar'?'اطّلع على خطط الاشتراك':'Explore subscription plans'}</a>}
         {!live&&<div className="demo-note"><strong>{t.admin}</strong><br/>{t.adminHelp}</div>}
       </form>

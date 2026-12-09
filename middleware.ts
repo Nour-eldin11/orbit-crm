@@ -3,7 +3,9 @@ import {sessionCookie,validSession} from './lib/admin-session';
 import {createServerClient} from '@supabase/ssr';
 
 export async function middleware(request:NextRequest){
-  if(process.env.ORBIT_LIVE_MODE==='true'&&process.env.SUPABASE_URL&&process.env.SUPABASE_PUBLISHABLE_KEY){
+  if(process.env.ORBIT_LIVE_MODE==='true'){
+    if(!process.env.SUPABASE_URL||!process.env.SUPABASE_PUBLISHABLE_KEY)
+      return NextResponse.json({error:'Authentication is temporarily unavailable.'},{status:503,headers:{'Cache-Control':'no-store'}});
     let response=NextResponse.next({request});
     const client=createServerClient(process.env.SUPABASE_URL,process.env.SUPABASE_PUBLISHABLE_KEY,{cookies:{
       getAll:()=>request.cookies.getAll(),

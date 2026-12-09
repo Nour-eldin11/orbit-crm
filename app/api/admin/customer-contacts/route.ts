@@ -5,6 +5,7 @@ import {customers} from '@/lib/customers';
 
 export const runtime='nodejs';
 export async function GET(request:NextRequest){
+  if(process.env.ORBIT_LIVE_MODE==='true')return NextResponse.json({error:'This endpoint is no longer available.'},{status:410,headers:{'Cache-Control':'no-store'}});
   if(!await validSession(request.cookies.get(sessionCookie)?.value,process.env.ORBIT_SESSION_SECRET))return NextResponse.json({error:'Admin sign-in required.'},{status:401});
   if(!contactConfig())return NextResponse.json({configured:false,contacts:[]},{headers:{'Cache-Control':'no-store'}});
   try{

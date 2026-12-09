@@ -4,7 +4,9 @@ import {accessCookie,refreshCookie,saasConfig,supabaseRequest} from '@/lib/saas'
 export const runtime='nodejs';
 const headers={'Cache-Control':'no-store'};
 const error=(message:string,status:number)=>NextResponse.json({error:message},{status,headers});
+const legacyDisabled=()=>process.env.ORBIT_LIVE_MODE==='true';
 export async function POST(request:NextRequest){
+  if(legacyDisabled())return error('This sign-in method is no longer available.',410);
   if(!saasConfig())return error('Customer accounts are not configured yet.',503);
   if(request.headers.get('origin')&&request.headers.get('origin')!==request.nextUrl.origin)return error('Invalid request.',403);
   let body:Record<string,unknown>;
@@ -28,6 +30,7 @@ export async function POST(request:NextRequest){
 }
 
 export async function DELETE(request:NextRequest){
+  if(legacyDisabled())return error('This sign-in method is no longer available.',410);
   if(request.headers.get('origin')&&request.headers.get('origin')!==request.nextUrl.origin)return error('Invalid request.',403);
   const response=NextResponse.json({ok:true},{headers});
   response.cookies.delete(accessCookie);response.cookies.delete(refreshCookie);

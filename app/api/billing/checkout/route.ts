@@ -42,7 +42,9 @@ export async function POST(request:NextRequest){
     .select('id').single();
   if(insertError||!order)return reply({error:'Checkout is temporarily unavailable.'},503);
   const names=fullName.trim().split(/\s+/);
-  const origin=request.nextUrl.origin;
+  // Provider callbacks must always target our configured site, not a request Host header.
+  const origin=process.env.ORBIT_SITE_URL||'https://orbit-crm-two-omega.vercel.app';
+  if(!/^https:\/\/[^/]+$/.test(origin))return reply({error:'Checkout site URL is not configured.'},503);
   try{
     const response=await fetch('https://accept.paymob.com/v1/intention/',{
       method:'POST',signal:AbortSignal.timeout(12000),headers:{Authorization:`Token ${process.env.PAYMOB_SECRET_KEY}`,'Content-Type':'application/json'},

@@ -8,6 +8,7 @@ const reply=(body:unknown,status=200)=>NextResponse.json(body,{status,headers});
 async function authorized(request:NextRequest){return validSession(request.cookies.get(sessionCookie)?.value,process.env.ORBIT_SESSION_SECRET)}
 
 export async function GET(request:NextRequest,{params}:{params:Promise<{id:string}>}){
+  if(process.env.ORBIT_LIVE_MODE==='true')return reply({error:'This endpoint is no longer available.'},410);
   if(!await authorized(request))return reply({error:'Admin sign-in required.'},401);
   if(!contactConfig())return reply({error:'Shared customer storage is not configured.'},503);
   const {id}=await params;
@@ -19,6 +20,7 @@ export async function GET(request:NextRequest,{params}:{params:Promise<{id:strin
 }
 
 export async function PATCH(request:NextRequest,{params}:{params:Promise<{id:string}>}){
+  if(process.env.ORBIT_LIVE_MODE==='true')return reply({error:'This endpoint is no longer available.'},410);
   if(!await authorized(request))return reply({error:'Admin sign-in required.'},401);
   if(request.headers.get('origin')!==request.nextUrl.origin)return reply({error:'Invalid request origin.'},403);
   if(!contactConfig())return reply({error:'Shared customer storage is not configured.'},503);

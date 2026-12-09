@@ -14,7 +14,7 @@ export async function POST(request:NextRequest){
   let body:Record<string,unknown>;
   try{body=await request.json()}catch{return fail('Invalid request.',400)}
   const {email,password,action}=body;
-  if(action==='signup'&&process.env.ORBIT_BILLING_ENABLED==='true')return fail('Choose a plan and complete checkout to create an account.',403);
+  if(action==='signup')return fail('Choose a plan and complete checkout to create an account.',403);
   if(typeof email!=='string'||typeof password!=='string'||!/^\S+@\S+\.\S+$/.test(email)||email.length>254||password.length<12||password.length>1024||!['login','signup'].includes(String(action)))return fail('Enter a valid email and a password of at least 12 characters.',400);
   const outputCookies:{name:string;value:string;options:CookieOptions}[]=[];
   const client=createServerClient(process.env.SUPABASE_URL!,process.env.SUPABASE_PUBLISHABLE_KEY!,{cookies:{
@@ -48,7 +48,8 @@ export async function DELETE(request:NextRequest){
 export async function PATCH(request:NextRequest){
   if(!originOK(request))return fail('Invalid request origin.',403);
   if(!liveConfigured())return fail('Live accounts are not configured.',503);
-  const body=await request.json() as {password?:unknown};
+  let body:{password?:unknown};
+  try{body=await request.json()}catch{return fail('Invalid request.',400)}
   if(typeof body.password!=='string'||body.password.length<12||body.password.length>1024)return fail('Use a password of at least 12 characters.',400);
   const outputCookies:{name:string;value:string;options:CookieOptions}[]=[];
   const client=createServerClient(process.env.SUPABASE_URL!,process.env.SUPABASE_PUBLISHABLE_KEY!,{cookies:{getAll:()=>request.cookies.getAll(),setAll(items){outputCookies.push(...items)}}});

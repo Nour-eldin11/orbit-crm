@@ -46,7 +46,8 @@ export async function POST(request:NextRequest){
   // A password is never generated or emailed. Supabase sends a one-time invitation
   // to the exact email used at checkout; only then can the customer set a password.
   try{
-    const redirectTo=new URL('/auth/finish/?next=workspace',request.nextUrl.origin).href;
+    const site=process.env.ORBIT_SITE_URL||'https://orbit-crm-two-omega.vercel.app';
+    const redirectTo=new URL('/auth/finish/?next=workspace',site).href;
     const {data:invitation,error:inviteError}=await admin.auth.admin.inviteUserByEmail(order.email,{redirectTo});
     let user=invitation.user;
     if(inviteError||!user){

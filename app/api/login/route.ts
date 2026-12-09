@@ -18,6 +18,7 @@ function adminAccounts(){
 }
 
 export async function POST(request:NextRequest){
+  if(process.env.ORBIT_LIVE_MODE==='true')return NextResponse.json({error:'This sign-in method is no longer available.'},{status:410,headers:{'Cache-Control':'no-store'}});
   const accounts=adminAccounts();
   const secret=process.env.ORBIT_SESSION_SECRET;
   const headers={'Cache-Control':'no-store'};

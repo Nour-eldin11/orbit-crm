@@ -6,6 +6,7 @@ import {customers} from '@/lib/customers';
 export const runtime='nodejs';
 const headers={'Cache-Control':'private, no-store'};
 export async function GET(){
+  if(process.env.ORBIT_LIVE_MODE==='true')return NextResponse.json({error:'This endpoint is no longer available.'},{status:410,headers});
   if(!saasConfig()||!contactConfig())return NextResponse.json({error:'Customer notifications are not configured.'},{status:503,headers});
   try{
     const token=await customerToken();
