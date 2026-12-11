@@ -12,7 +12,7 @@ export async function POST(request:NextRequest){
   let body:Record<string,unknown>;
   try{body=await request.json()}catch{return error('Invalid request.',400)}
   const {email,password,action}=body;
-  if(typeof email!=='string'||typeof password!=='string'||email.length>254||!/^\S+@\S+\.\S+$/.test(email)||password.length<12||password.length>1024||!['signup','login'].includes(String(action)))return error('Enter a valid email and a password of at least 12 characters.',400);
+  if(typeof email!=='string'||typeof password!=='string'||email.length>254||!/^\S+@\S+\.\S+$/.test(email)||password.length<8||password.length>1024||!['signup','login'].includes(String(action)))return error('Enter a valid email and a password of at least 8 characters.',400);
   try{
     const signup=action==='signup';
     const response=await supabaseRequest(signup?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{
