@@ -80,8 +80,8 @@ export default function Login() {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       nextErrors.email = t.emailError;
     }
-    if (password.length < (live?12:8)) {
-      nextErrors.password = live?(language==='ar'?'كلمة المرور لا تقل عن ١٢ حرفًا.':'Use at least 12 characters.'):t.passwordError;
+    if (password.length < 8) {
+      nextErrors.password = live?(language==='ar'?'كلمة المرور لا تقل عن ٨ أحرف أو أرقام.':'Use at least 8 characters or numbers.'):t.passwordError;
     }
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length) return;
